@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Roadmap in Java</title>
+    <style>
+        :root {
+            --bg: #f4f6f9;
+            --surface: #ffffff;
+            --surface-2: #f8faff;
+            --text: #1f2933;
+            --muted: #5f6b7a;
+            --border: #dde3ea;
+            --accent: #1565c0;
+            --accent-soft: #e3f0ff;
+            --easy: #2e7d32;
+            --easy-soft: #e8f5e9;
+            --medium: #b26a00;
+            --medium-soft: #fff3e0;
+            --code-bg: #1e232b;
+            --code-text: #e8edf3;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #11161c;
+                --surface: #1a2129;
+                --surface-2: #1f2832;
+                --text: #e6ebf0;
+                --muted: #9aa7b5;
+                --border: #2d3844;
+                --accent: #64b5f6;
+                --accent-soft: #1c3349;
+                --easy: #81c784;
+                --easy-soft: #1d3322;
+                --medium: #ffb74d;
+                --medium-soft: #382a14;
+                --code-bg: #0d1117;
+            }
+        }
+        :root[data-theme="dark"] {
+            --bg: #11161c;
+            --surface: #1a2129;
+            --surface-2: #1f2832;
+            --text: #e6ebf0;
+            --muted: #9aa7b5;
+            --border: #2d3844;
+            --accent: #64b5f6;
+            --accent-soft: #1c3349;
+            --easy: #81c784;
+            --easy-soft: #1d3322;
+            --medium: #ffb74d;
+            --medium-soft: #382a14;
+            --code-bg: #0d1117;
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            padding: 0 16px 56px;
+            background: var(--bg);
+            color: var(--text);
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+            line-height: 1.65;
+        }
+        .container { max-width: 960px; margin: 0 auto; }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 0;
+        }
+        .topbar-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+        .topbar nav { display: flex; gap: 6px; flex-wrap: wrap; flex: 1 1 auto; }
+        .topbar nav a {
+            font-size: 13px;
+            color: var(--text);
+            text-decoration: none;
+            padding: 4px 10px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: var(--surface);
+        }
+        .topbar nav a:hover { border-color: var(--accent); color: var(--accent); }
+        .theme-btn {
+            padding: 5px 12px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: var(--surface);
+            color: var(--text);
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .mini-progress { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); margin-top: 8px; }
+        .bar { flex: 1; height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; }
+        .bar > span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .25s; }
+
+        a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .hero { text-align: center; padding: 28px 0 8px; }
+        .hero h1 { margin: 8px 0 6px; font-size: clamp(1.7rem, 4.5vw, 2.4rem); color: var(--accent); }
+        .hero p { margin: 0 auto; max-width: 680px; color: var(--muted); }
+        .badges { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+        .badge {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 3px 11px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin: 20px 0 4px;
+        }
+        .stat {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px;
+            text-align: center;
+        }
+        .stat b { display: block; font-size: 1.5rem; color: var(--accent); line-height: 1.2; }
+        .stat span { font-size: 13px; color: var(--muted); }
+
+        section.block { margin-top: 36px; scroll-margin-top: 110px; }
+        section.block > h2 {
+            margin: 0 0 12px;
+            font-size: 1.4rem;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px 18px;
+            margin: 14px 0;
+        }
+        .card h3 { margin: 0 0 2px; font-size: 1.15rem; }
+        .card h4 { margin: 14px 0 6px; font-size: 0.95rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+        .weeks { color: var(--accent); font-weight: 600; font-size: 14px; }
+        .level { font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-left: 6px; }
+        .goal {
+            background: var(--accent-soft);
+            border-left: 4px solid var(--accent);
+            padding: 8px 12px;
+            border-radius: 0 6px 6px 0;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+        .card ul { margin: 6px 0; padding-left: 22px; columns: 2; column-gap: 28px; }
+        .card ul.one { columns: 1; }
+        .card li { margin: 2px 0; break-inside: avoid; }
+        @media (max-width: 600px) { .card ul { columns: 1; } }
+
+        .table-wrap { overflow-x: auto; margin: 8px 0; }
+        table { border-collapse: collapse; width: 100%; font-size: 14px; }
+        th, td { border: 1px solid var(--border); padding: 7px 10px; text-align: left; vertical-align: top; }
+        th { background: var(--surface-2); }
+        td.chk { width: 36px; text-align: center; }
+        tr.done td:not(.chk) { color: var(--muted); text-decoration: line-through; }
+        .tag { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; }
+        .tag.Easy { background: var(--easy-soft); color: var(--easy); }
+        .tag.Medium { background: var(--medium-soft); color: var(--medium); }
+        input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+
+        pre {
+            background: var(--code-bg);
+            color: var(--code-text);
+            padding: 12px 14px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 13.5px;
+            line-height: 1.5;
+            margin: 8px 0;
+        }
+        code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
+        p code, li code, td code {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        .patterns { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+        .pattern { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+        .pattern .n { color: var(--accent); font-weight: 700; font-size: 13px; }
+        .pattern h3 { margin: 2px 0 2px; font-size: 1rem; }
+        .pattern p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+        .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+
+        .milestones { list-style: none; padding: 0; margin: 8px 0; }
+        .milestones li { margin: 6px 0; }
+        .milestones label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 9px 12px;
+            cursor: pointer;
+        }
+        .milestones label.done { color: var(--muted); }
+        .milestones label.done .mt { text-decoration: line-through; }
+        .milestones .when { margin-left: auto; font-size: 12px; color: var(--muted); white-space: nowrap; }
+        .reset { background: none; border: none; color: var(--accent); cursor: pointer; font-size: 13px; padding: 4px 0; }
+
+        .resources { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+        .resource {
+            display: block;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px;
+            text-decoration: none;
+            color: var(--text);
+        }
+        .resource:hover { border-color: var(--accent); }
+        .resource b { color: var(--accent); display: block; }
+        .resource span { font-size: 13.5px; color: var(--muted); }
+
+        ol.rules { padding-left: 22px; }
+        ol.rules li { margin: 6px 0; }
+
+        footer { text-align: center; color: var(--muted); font-size: 14px; margin-top: 40px; }
+
+        @media print {
+            body { background: #fff; color: #000; }
+            .topbar, .theme-btn, .reset { display: none; }
+            .card, .pattern { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="topbar">
+        <div class="topbar-row">
+            <nav aria-label="Sections">
+                <a href="#roadmap">Roadmap</a>
+                <a href="#patterns">Patterns</a>
+                <a href="#collections">Java collections</a>
+                <a href="#timetable">Timetable</a>
+                <a href="#companies">Companies</a>
+                <a href="#resources">Resources</a>
+                <a href="#progress">Progress</a>
+                <a href="#advice">Advice</a>
+            </nav>
+            <button class="theme-btn" id="themeBtn" aria-label="Toggle light or dark theme">Theme</button>
+        </div>
+        <div class="mini-progress">
+            <span id="miniText">0 of 0 problems done</span>
+            <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="miniBar"><span id="miniFill"></span></div>
+        </div>
+    </div>
+
+    <header class="hero">
+        <div class="badges">
+            <span class="badge">Beginner</span>
+            <span class="badge">Java</span>
+            <span class="badge">Product + Service companies</span>
+        </div>
+        <h1>Your Personalized DSA Roadmap in Java</h1>
+        <p>Your goal is to become an independent problem solver who can solve coding questions in interviews, not just memorize DSA algorithms. This is a 16-week plan, starting with Java fundamentals and progressing to interview-level problem solving.</p>
+    </header>
+
+    <div class="stats">
+        <div class="stat"><b>16 weeks</b><span>Preparation target</span></div>
+        <div class="stat"><b>150-180</b><span>Carefully selected problems</span></div>
+        <div class="stat"><b>12+</b><span>Coding patterns</span></div>
+        <div class="stat"><b>2-3 hrs</b><span>Daily study time</span></div>
+        <div class="stat"><b>6 days</b><span>Weekly practice</span></div>
+    </div>
+    <div class="card">
+        <h4 style="margin-top:0">By the end you should have</h4>
+        <ul>
+            <li>Strong understanding of 12+ coding patterns</li>
+            <li>Easy and Medium problem-solving ability</li>
+            <li>Java Collections Framework proficiency</li>
+            <li>Interview-ready coding and complexity analysis</li>
+        </ul>
+    </div>
+
+    <section class="block" id="roadmap">
+        <h2>1. Complete 16-week DSA roadmap</h2>
+        <p style="color:var(--muted);margin-top:0">Tick problems as you solve them. Your progress is saved in this browser.</p>
+        <div id="phases"></div>
+    </section>
+
+    <section class="block" id="patterns">
+        <h2>2. The 12 coding patterns you must master</h2>
+        <p style="color:var(--muted);margin-top:0">These patterns apply across many interview problems.</p>
+        <div class="patterns">
+            <div class="pattern"><span class="n">01</span><h3>HashMap / HashSet</h3><p>Frequency counting, duplicates, lookup</p></div>
+            <div class="pattern"><span class="n">02</span><h3>Two Pointers</h3><p>Sorted arrays, pairs, palindrome</p></div>
+            <div class="pattern"><span class="n">03</span><h3>Sliding Window</h3><p>Subarrays, substrings, longest or shortest window</p></div>
+            <div class="pattern"><span class="n">04</span><h3>Prefix Sum</h3><p>Range sum, subarray sum</p></div>
+            <div class="pattern"><span class="n">05</span><h3>Binary Search</h3><p>Sorted data and search on answer</p></div>
+            <div class="pattern"><span class="n">06</span><h3>Fast and Slow Pointers</h3><p>Linked list cycles and middle node</p></div>
+            <div class="pattern"><span class="n">07</span><h3>Kadane's Algorithm</h3><p>Maximum subarray</p></div>
+            <div class="pattern"><span class="n">08</span><h3>Monotonic Stack</h3><p>Next greater or smaller element</p></div>
+            <div class="pattern"><span class="n">09</span><h3>BFS / DFS</h3><p>Trees, graphs, traversal</p></div>
+            <div class="pattern"><span class="n">10</span><h3>Backtracking</h3><p>Subsets, permutations, combinations</p></div>
+            <div class="pattern"><span class="n">11</span><h3>Greedy</h3><p>Intervals and optimization</p></div>
+            <div class="pattern"><span class="n">12</span><h3>Dynamic Programming</h3><p>Overlapping subproblems and optimal choices</p></div>
+        </div>
+    </section>
+
+    <section class="block" id="collections">
+        <h2>3. Java Collections Framework: must know</h2>
+        <p style="color:var(--muted);margin-top:0">For Java coding interviews, don't skip this.</p>
+        <div class="table-wrap"><table>
+            <tr><th>Collection</th><th>When to use</th></tr>
+            <tr><td><code>Array</code></td><td>Fixed-size data</td></tr>
+            <tr><td><code>ArrayList</code></td><td>Dynamic array</td></tr>
+            <tr><td><code>HashMap</code></td><td>Key-value lookup</td></tr>
+            <tr><td><code>HashSet</code></td><td>Unique elements</td></tr>
+            <tr><td><code>LinkedList</code></td><td>Linked list operations</td></tr>
+            <tr><td><code>Stack</code> / <code>ArrayDeque</code></td><td>Stack operations</td></tr>
+            <tr><td><code>Queue</code> / <code>ArrayDeque</code></td><td>Queue operations</td></tr>
+            <tr><td><code>PriorityQueue</code></td><td>Min heap / max heap</td></tr>
+            <tr><td><code>TreeMap</code></td><td>Sorted keys</td></tr>
+            <tr><td><code>TreeSet</code></td><td>Sorted unique values</td></tr>
+        </table></div>
+        <div class="card">
+            <h4 style="margin-top:0">Also understand</h4>
+            <ul>
+                <li><code>Collections.sort()</code></li>
+                <li><code>Arrays.sort()</code></li>
+                <li><code>StringBuilder</code></li>
+                <li><code>Comparator</code></li>
+                <li><code>Comparable</code></li>
+                <li><code>HashMap.getOrDefault()</code></li>
+                <li><code>HashMap.putIfAbsent()</code></li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="block" id="timetable">
+        <h2>4. Daily preparation timetable</h2>
+        <p style="color:var(--muted);margin-top:0">For 2.5 hours daily:</p>
+        <div class="table-wrap"><table>
+            <tr><th>Activity</th><th>Time</th></tr>
+            <tr><td>Learn one concept</td><td>30 min</td></tr>
+            <tr><td>Understand one pattern</td><td>20 min</td></tr>
+            <tr><td>Solve an Easy problem</td><td>25 min</td></tr>
+            <tr><td>Solve a Medium problem</td><td>45 min</td></tr>
+            <tr><td>Review previous problems</td><td>20 min</td></tr>
+            <tr><td>Complexity analysis</td><td>10 min</td></tr>
+            <tr><td><strong>Total</strong></td><td><strong>2 h 30 min</strong></td></tr>
+        </table></div>
+        <div class="card">
+            <h4 style="margin-top:0">Weekly schedule</h4>
+            <ul class="one">
+                <li><strong>Monday to Thursday:</strong> learn and solve new problems.</li>
+                <li><strong>Friday:</strong> solve problems without looking at solutions.</li>
+                <li><strong>Saturday:</strong> revision and a timed coding test.</li>
+                <li><strong>Sunday:</strong> rest or light revision.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="block" id="companies">
+        <h2>5. Company-wise interview preparation</h2>
+        <p style="color:var(--muted);margin-top:0">Your target is both product-based and service-based companies.</p>
+        <div class="table-wrap"><table>
+            <tr><th>Company category</th><th>Preparation focus</th><th>Examples</th></tr>
+            <tr><td>Service-based</td><td>Java fundamentals, arrays, strings, basic DSA, coding rounds</td><td>TCS, Infosys, Wipro, Accenture, Cognizant</td></tr>
+            <tr><td>Product-based</td><td>Medium DSA, patterns, trees, graphs, DP, problem-solving</td><td>Amazon, Microsoft, Adobe, Walmart, Flipkart</td></tr>
+        </table></div>
+        <p>Don't restrict yourself to company-specific questions. Strong DSA fundamentals transfer across interviews.</p>
+    </section>
+
+    <section class="block" id="resources">
+        <h2>6. Best resources for your preparation</h2>
+        <div class="resources">
+            <a class="resource" href="https://neetcode.io/roadmap" target="_blank" rel="noopener noreferrer"><b>NeetCode 150</b><span>Excellent pattern-based interview roadmap.</span></a>
+            <a class="resource" href="https://leetcode.com/problemset/" target="_blank" rel="noopener noreferrer"><b>LeetCode</b><span>Practice coding interview problems.</span></a>
+            <a class="resource" href="https://www.geeksforgeeks.org/" target="_blank" rel="noopener noreferrer"><b>GeeksforGeeks</b><span>Learn DSA concepts and Java implementations.</span></a>
+            <a class="resource" href="https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2/" target="_blank" rel="noopener noreferrer"><b>Striver A2Z DSA Sheet</b><span>Structured learning from basics to advanced.</span></a>
+        </div>
+    </section>
+
+    <section class="block" id="progress">
+        <h2>7. Track your preparation</h2>
+        <div class="card">
+            <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px">
+                <strong id="msText">0 of 15 milestones completed</strong>
+                <span id="msPct">0%</span>
+            </div>
+            <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="msBar"><span id="msFill"></span></div>
+        </div>
+        <ul class="milestones" id="milestones"></ul>
+        <button class="reset" id="resetBtn">Reset all progress</button>
+    </section>
+
+    <section class="block" id="advice">
+        <h2>8. My most important advice</h2>
+        <p>Since you're starting as a beginner, follow these rules:</p>
+        <ol class="rules">
+            <li>Don't jump directly into Dynamic Programming or Graphs.</li>
+            <li>Understand the brute-force solution first.</li>
+            <li>Then identify how to optimize it.</li>
+            <li>Always write code yourself before checking the solution.</li>
+            <li>Re-solve difficult problems after 2-3 days.</li>
+            <li>Learn time and space complexity for every problem.</li>
+            <li>Try to explain your solution aloud as if you are in an interview.</li>
+        </ol>
+        <div class="card">
+            <strong>One important target:</strong> before moving to the next topic, make sure you can solve at least 5-8 problems from the current topic independently.
+        </div>
+
+        <div class="card">
+            <h3>Let's start with Day 1</h3>
+            <p>Start with Java arrays and basic problem-solving. Your first five problems:</p>
+            <ol class="rules">
+                <li>Find the largest element in an array.</li>
+                <li>Find the smallest element in an array.</li>
+                <li>Find the second largest element.</li>
+                <li>Reverse an array.</li>
+                <li>Check whether an array is sorted.</li>
+            </ol>
+            <p style="margin-bottom:0">For each one: explain the logic, write the brute force, then the optimized Java code, then state the time and space complexity, and finally solve a similar problem on your own.</p>
+        </div>
+    </section>
+
+    <footer>DSA roadmap in Java: 16 weeks, pattern by pattern.</footer>
+
+</div>
+
+<script>
+    var PHASES = [
+    { id: "p1", title: "Phase 1: Programming foundations", weeks: "Weeks 1-2", level: "Beginner",
+      topics: ["Java variables and data types", "If-else and loops", "Methods and functions", "Arrays and strings", "Time and space complexity", "Basic mathematics", "Basic recursion"],
+      java: ["int[], String", "ArrayList", "StringBuilder", "Math", "Methods and parameters"],
+      head: ["Problem", "Difficulty"],
+      rows: [["Find largest element in array", "Easy"], ["Find second largest element", "Easy"], ["Reverse an array", "Easy"], ["Check palindrome string", "Easy"], ["Find missing number", "Easy"], ["Move zeroes to end", "Easy"], ["Remove duplicates from sorted array", "Easy"], ["Find maximum consecutive ones", "Easy"]],
+      goal: "Solve 15-20 problems." },
+
+    { id: "p2", title: "Phase 2: Core array and string patterns", weeks: "Weeks 3-4", level: "Beginner",
+      note: "This is one of the most important phases for interviews.",
+      patternTable: [["Hashing", "HashMap, HashSet"], ["Two Pointers", "Left and right pointers"], ["Sliding Window", "Fixed and variable window"], ["Prefix Sum", "Running sum and range queries"], ["Kadane's Algorithm", "Maximum subarray sum"]],
+      head: ["Problem", "Pattern"],
+      rows: [["Two Sum", "HashMap"], ["Contains Duplicate", "HashSet"], ["Valid Anagram", "Frequency counting"], ["Best Time to Buy and Sell Stock", "Array traversal"], ["Maximum Subarray", "Kadane's"], ["Subarray Sum Equals K", "Prefix Sum + HashMap"], ["3Sum", "Two Pointers"], ["Longest Substring Without Repeating Characters", "Sliding Window"], ["Minimum Size Subarray Sum", "Sliding Window"]],
+      goal: "Solve 20-25 problems." },
+
+    { id: "p3", title: "Phase 3: Searching and sorting", weeks: "Weeks 5-6", level: "Beginner to Intermediate",
+      topics: ["Linear Search", "Binary Search", "Sorting algorithms", "Selection Sort", "Bubble Sort", "Insertion Sort", "Merge Sort", "Quick Sort", "Binary Search on Answer"],
+      head: ["Problem", "Difficulty"],
+      rows: [["Binary Search", "Easy"], ["Search Insert Position", "Easy"], ["First and Last Position of Element", "Medium"], ["Search in Rotated Sorted Array", "Medium"], ["Find Minimum in Rotated Sorted Array", "Medium"], ["Koko Eating Bananas", "Medium"], ["Find Peak Element", "Medium"], ["Sort Colors", "Medium"]],
+      goal: "Solve 15-20 problems." },
+
+    { id: "p4", title: "Phase 4: Recursion and backtracking", weeks: "Weeks 7-8", level: "Intermediate",
+      topics: ["Recursion basics", "Base conditions", "Recursive tree", "Subsets", "Subsequences", "Permutations", "Combination Sum", "Backtracking"],
+      head: ["Problem", "Difficulty"],
+      rows: [["Factorial", "Easy"], ["Fibonacci", "Easy"], ["Power of a number", "Easy"], ["Subsets", "Medium"], ["Permutations", "Medium"], ["Combination Sum", "Medium"], ["Generate Parentheses", "Medium"], ["Word Search", "Medium"]],
+      goal: "Solve 12-15 problems." },
+
+    { id: "p5", title: "Phase 5: Linked List, Stack and Queue", weeks: "Weeks 9-10", level: "Intermediate",
+      topics: ["Singly Linked List", "Doubly Linked List", "Fast and Slow Pointers", "Stack", "Queue", "Deque", "Monotonic Stack"],
+      code: "LinkedList&lt;Integer&gt; list = new LinkedList&lt;&gt;();\n\nStack&lt;Integer&gt; stack = new Stack&lt;&gt;();\n\nQueue&lt;Integer&gt; queue = new LinkedList&lt;&gt;();\n\nDeque&lt;Integer&gt; deque = new ArrayDeque&lt;&gt;();",
+      codeNote: "Prefer <code>ArrayDeque</code> for normal stack and queue implementations in modern Java.",
+      head: ["Problem", "Pattern"],
+      rows: [["Reverse Linked List", "Pointers"], ["Middle of Linked List", "Fast & Slow"], ["Linked List Cycle", "Fast & Slow"], ["Merge Two Sorted Lists", "Two Pointers"], ["Remove Nth Node From End", "Two Pointers"], ["Valid Parentheses", "Stack"], ["Min Stack", "Stack"], ["Next Greater Element", "Monotonic Stack"], ["Daily Temperatures", "Monotonic Stack"]],
+      goal: "Solve 18-20 problems." },
+
+    { id: "p6", title: "Phase 6: Trees, BST and Heap", weeks: "Weeks 11-12", level: "Intermediate",
+      topics: ["Binary Trees", "Binary Search Trees", "DFS", "BFS", "Inorder Traversal", "Preorder Traversal", "Postorder Traversal", "Level Order Traversal", "Height and Diameter", "Lowest Common Ancestor", "Priority Queue / Heap"],
+      code: "HashMap&lt;Integer, Integer&gt; map = new HashMap&lt;&gt;();\n\nPriorityQueue&lt;Integer&gt; minHeap = new PriorityQueue&lt;&gt;();\n\nPriorityQueue&lt;Integer&gt; maxHeap =\n    new PriorityQueue&lt;&gt;(Collections.reverseOrder());",
+      head: ["Problem", "Difficulty"],
+      rows: [["Maximum Depth of Binary Tree", "Easy"], ["Invert Binary Tree", "Easy"], ["Same Tree", "Easy"], ["Binary Tree Level Order Traversal", "Medium"], ["Diameter of Binary Tree", "Easy"], ["Validate Binary Search Tree", "Medium"], ["Lowest Common Ancestor", "Medium"], ["Kth Largest Element", "Medium"], ["Top K Frequent Elements", "Medium"]],
+      goal: "Solve 18-20 problems." },
+
+    { id: "p7", title: "Phase 7: Greedy, Graphs and Dynamic Programming", weeks: "Weeks 13-16", level: "Intermediate to Advanced",
+      subs: [
+        { t: "Week 13: Greedy", items: ["Activity Selection", "Jump Game", "Assign Cookies", "Merge Intervals", "Non-overlapping Intervals", "Meeting Rooms"] },
+        { t: "Week 14: Graphs", items: ["Graph representation", "Adjacency List", "BFS", "DFS", "Connected Components", "Number of Islands", "Cycle Detection", "Topological Sort basics"] },
+        { t: "Weeks 15-16: Dynamic Programming (start with)", items: ["Fibonacci DP", "Memoization", "Tabulation", "Climbing Stairs", "House Robber", "Maximum Sum of Non-adjacent Elements", "Coin Change", "Unique Paths", "Longest Common Subsequence"] }
+      ],
+      goal: "Solve 20-25 problems across these topics." }
+    ];
+
+    var MILESTONES = [
+      ["Java basics and complexity", "Weeks 1-2"], ["Arrays and strings", "Weeks 1-2"],
+      ["Hashing and frequency counting", "Weeks 3-4"], ["Two pointers and sliding window", "Weeks 3-4"],
+      ["Prefix sum and Kadane's algorithm", "Weeks 3-4"], ["Sorting and binary search", "Weeks 5-6"],
+      ["Recursion and backtracking", "Weeks 7-8"], ["Linked list", "Weeks 9-10"],
+      ["Stack and queue", "Weeks 9-10"], ["Trees and BST", "Weeks 11-12"],
+      ["Heap and priority queue", "Weeks 11-12"], ["Greedy and intervals", "Week 13"],
+      ["Graphs BFS and DFS", "Week 14"], ["Dynamic programming", "Weeks 15-16"],
+      ["Mock interviews and revision", "Throughout"]
+    ];
+
+    var KEY_P = "dsa-roadmap-problems";
+    var KEY_M = "dsa-roadmap-milestones";
+    var doneP = {};
+    var doneM = {};
+
+    function load(key) {
+        try { var v = JSON.parse(localStorage.getItem(key) || "{}"); return (v && typeof v === "object") ? v : {}; }
+        catch (e) { return {}; }
+    }
+    function save(key, obj) {
+        try { localStorage.setItem(key, JSON.stringify(obj)); } catch (e) { /* progress just isn't saved */ }
+    }
+    function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+    function list(items, cls) {
+        return '<ul' + (cls ? ' class="' + cls + '"' : '') + '>' + items.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ul>";
+    }
+
+    function renderPhases() {
+        var html = "";
+        PHASES.forEach(function (p) {
+            html += '<article class="card"><h3>' + esc(p.title) + '</h3><div><span class="weeks">' + esc(p.weeks) + '</span><span class="level">' + esc(p.level) + "</span></div>";
+            if (p.note) html += '<p style="margin:8px 0 0;color:var(--muted)">' + esc(p.note) + "</p>";
+            if (p.topics) html += "<h4>Topics to learn</h4>" + list(p.topics);
+            if (p.patternTable) {
+                html += '<h4>Topics and patterns</h4><div class="table-wrap"><table><tr><th>Pattern</th><th>What to understand</th></tr>' +
+                    p.patternTable.map(function (r) { return "<tr><td>" + esc(r[0]) + "</td><td>" + esc(r[1]) + "</td></tr>"; }).join("") + "</table></div>";
+            }
+            if (p.java) html += "<h4>Java concepts</h4>" + list(p.java);
+            if (p.code) {
+                html += "<h4>Java collections to master</h4><pre><code>" + p.code + "</code></pre>";
+                if (p.codeNote) html += "<p>" + p.codeNote + "</p>";
+            }
+            if (p.subs) {
+                p.subs.forEach(function (s) { html += "<h4>" + esc(s.t) + "</h4>" + list(s.items); });
+            }
+            if (p.rows) {
+                html += '<h4>Practice problems</h4><div class="table-wrap"><table><tr><th></th><th>' + esc(p.head[0]) + "</th><th>" + esc(p.head[1]) + "</th></tr>";
+                p.rows.forEach(function (r, i) {
+                    var id = p.id + "-" + i;
+                    var isDiff = r[1] === "Easy" || r[1] === "Medium";
+                    html += '<tr id="row-' + id + '"><td class="chk"><input type="checkbox" data-id="' + id + '" aria-label="Mark ' + esc(r[0]) + ' as solved"></td><td>' + esc(r[0]) + "</td><td>" +
+                        (isDiff ? '<span class="tag ' + r[1] + '">' + r[1] + "</span>" : esc(r[1])) + "</td></tr>";
+                });
+                html += "</table></div>";
+            }
+            html += '<div class="goal"><strong>Goal:</strong> ' + esc(p.goal) + "</div></article>";
+        });
+        document.getElementById("phases").innerHTML = html;
+    }
+
+    function renderMilestones() {
+        var html = "";
+        MILESTONES.forEach(function (m, i) {
+            html += '<li><label id="mlabel-' + i + '"><input type="checkbox" data-ms="' + i + '"><span class="mt">' + esc(m[0]) + '</span><span class="when">' + esc(m[1]) + "</span></label></li>";
+        });
+        document.getElementById("milestones").innerHTML = html;
+    }
+
+    function totalProblems() {
+        var n = 0;
+        PHASES.forEach(function (p) { if (p.rows) n += p.rows.length; });
+        return n;
+    }
+
+    function applyState() {
+        document.querySelectorAll("input[data-id]").forEach(function (cb) {
+            var on = !!doneP[cb.getAttribute("data-id")];
+            cb.checked = on;
+            var row = document.getElementById("row-" + cb.getAttribute("data-id"));
+            if (row) row.classList.toggle("done", on);
+        });
+        document.querySelectorAll("input[data-ms]").forEach(function (cb) {
+            var i = cb.getAttribute("data-ms");
+            var on = !!doneM[i];
+            cb.checked = on;
+            document.getElementById("mlabel-" + i).classList.toggle("done", on);
+        });
+        var total = totalProblems();
+        var done = Object.keys(doneP).filter(function (k) { return doneP[k]; }).length;
+        var pct = total ? Math.round(done / total * 100) : 0;
+        document.getElementById("miniText").textContent = done + " of " + total + " problems done";
+        document.getElementById("miniFill").style.width = pct + "%";
+        document.getElementById("miniBar").setAttribute("aria-valuenow", pct);
+
+        var mDone = Object.keys(doneM).filter(function (k) { return doneM[k]; }).length;
+        var mPct = Math.round(mDone / MILESTONES.length * 100);
+        document.getElementById("msText").textContent = mDone + " of " + MILESTONES.length + " milestones completed";
+        document.getElementById("msPct").textContent = mPct + "%";
+        document.getElementById("msFill").style.width = mPct + "%";
+        document.getElementById("msBar").setAttribute("aria-valuenow", mPct);
+    }
+
+    doneP = load(KEY_P);
+    doneM = load(KEY_M);
+    renderPhases();
+    renderMilestones();
+    applyState();
+
+    document.addEventListener("change", function (e) {
+        var t = e.target;
+        if (t.matches("input[data-id]")) {
+            doneP[t.getAttribute("data-id")] = t.checked;
+            save(KEY_P, doneP);
+            applyState();
+        } else if (t.matches("input[data-ms]")) {
+            doneM[t.getAttribute("data-ms")] = t.checked;
+            save(KEY_M, doneM);
+            applyState();
+        }
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", function () {
+        if (!window.confirm("Reset all progress?")) return;
+        doneP = {};
+        doneM = {};
+        save(KEY_P, doneP);
+        save(KEY_M, doneM);
+        applyState();
+    });
+
+    document.getElementById("themeBtn").addEventListener("click", function () {
+        var root = document.documentElement;
+        var dark = root.getAttribute("data-theme") === "dark" ||
+            (!root.hasAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        root.setAttribute("data-theme", dark ? "light" : "dark");
+    });
+</script>
+</body>
+</html>

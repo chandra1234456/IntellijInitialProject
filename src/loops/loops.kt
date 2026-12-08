@@ -145,9 +145,9 @@ fun firstArray(array: Array<Int>) {
 }
 
 fun array() {
-    val array = arrayOf("ywegyr", 1, 2, 4)
+   /* val array = arrayOf("ywegyr", 1, 2, 4)
     val numbers = array.filter { it is Int }
-    val string = array.filterIsInstance<String>()
+    val string = array.filterIsInstance<String>()*/
 }
 
 fun arrangeZerosLast(list: ArrayList<Int>) {
