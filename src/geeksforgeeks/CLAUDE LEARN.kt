@@ -5,15 +5,21 @@ import kotlin.math.sqrt
 fun main() {
     //reverse("Hello World")
     //fizzBuzz(30)
-    pyramid(5)
+    //pyramid(5)
     //print(numberIsPrime(1))
     //secondLargest(arrayListOf(12, 35, 1, 10, 34, 1))
-    sumOfDigits(arrayListOf(12, 35, 1, 10, 34, 1))
+    //sumOfDigits(arrayListOf(12, 35, 1, 10, 34, 1))
     //countWords("I love Kotlin")
     //countWords(" hello   world ")
     //countWords("")
-    countVowels("hello kotlin")
-    multiplicationTable(2)
+    //countVowels("hello kotlin")
+    //multiplicationTable(2)
+    numberTriangle(4)
+    sumOfDigits("134")
+    palindromeNumber("123")
+    largestDigitInNumber("48273")
+    factorial(13)
+    palindromeNumber(-121)
 }
 
 fun reverse(input: String) {
@@ -127,4 +133,74 @@ fun multiplicationTable(table :Int){
     for (i in 1..10){
         println("$table * $i = ${table*i}")
     }
+}
+/*1
+12
+123
+1234*/
+fun numberTriangle(rows :Int){
+   for (i in 1..rows) {
+       for (j in 1..i) {
+           print("$j")
+       }
+       println()
+   }
+}
+fun sumOfDigits(input : String){
+    var length = input.length
+    var sum = 0
+    var count = 0
+    while(count<length){
+        sum += input[count].toString().toInt()
+        count ++
+    }
+    println("$sum")
+}
+fun palindromeNumber(input: String){
+    var reversed = ""
+   for (i in input.length - 1 downTo 0){
+       reversed+=input[i].toString()
+   }
+    println(if (input==reversed)"Palindrome" else "Not Palindrome")
+
+}
+fun largestDigitInNumber(input: String){
+    val length = input.length
+    var count = 0
+    var largest = Int.MIN_VALUE
+    while(count<length){
+        if (largest<input[count].toString().toInt()) {
+            largest = input[count].toString().toInt()
+            count++
+        }else{
+            count++
+        }
+    }
+    println("$largest")
+}
+fun countVowelsWITHCAPS(input : String){
+    var count = 0
+    val vowels = "aeiouAEIOU"
+    for (num in input){
+        if (vowels.contains(num)){
+            count++
+        }
+    }
+    println("$count Vowels")
+}
+fun factorial(factorialNumber : Int){
+    var factorial = 1
+    for (i in 1..factorialNumber){
+        factorial*=i
+    }
+    println(factorial)
+}
+fun palindromeNumber(number : Int){
+    val s = Math.abs(number).toString()
+    var reversed = ""
+    for (i in s.length - 1 downTo 0){
+        reversed+=s[i].toString()
+    }
+    println(if (s==reversed)"Palindrome" else "Not Palindrome")
+
 }
