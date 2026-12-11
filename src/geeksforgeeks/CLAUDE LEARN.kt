@@ -14,12 +14,18 @@ fun main() {
     //countWords("")
     //countVowels("hello kotlin")
     //multiplicationTable(2)
-    numberTriangle(4)
+    /*numberTriangle(4)
     sumOfDigits("134")
     palindromeNumber("123")
     largestDigitInNumber("48273")
     factorial(13)
-    palindromeNumber(-121)
+    palindromeNumber(-121)*/
+    /*countDigits(0)
+    print(reverseNumber(-4056))
+    sumOfEvenNumbers(10)*/
+  //  println(powerOfNumber(2,2))
+    //twoSumOfDigits(arrayListOf( 7, 11, 15,2),9)
+    moveAllZerosToTheEnd(arrayListOf(0, 1, 0, 3, 12))
 }
 
 fun reverse(input: String) {
@@ -203,4 +209,73 @@ fun palindromeNumber(number : Int){
     }
     println(if (s==reversed)"Palindrome" else "Not Palindrome")
 
+}
+
+fun countDigits(input: Int) {
+    var current = kotlin.math.abs(input)
+    var count = 0
+
+    if (current == 0) {
+        count = 1
+    }
+
+    while (current > 0) {
+        current /= 10
+        count++
+    }
+
+    println(count)
+}
+fun reverseNumber(number: Int): Int {
+    val isNegative = number < 0
+    var current = kotlin.math.abs(number)
+    var reversed = 0
+
+    while (current > 0) {
+        val digit = current % 10
+        reversed = reversed * 10 + digit
+        current /= 10
+    }
+    return if (isNegative) -reversed else reversed
+}
+fun sumOfEvenNumbers(n :Int){
+    var sum = 0
+  for (i in 1..n){
+      if (i % 2 == 0){
+          sum+=i
+      }
+  }
+     println(sum)
+
+}
+
+fun powerOfNumber(number: Int,power: Int):Int{
+    return if (power == 0)  1 else number*powerOfNumber(number,power-1)
+}
+
+fun twoSumOfDigits(list : ArrayList<Int>,target :Int){
+     for (i in list.indices){
+         for (j in i+1 until list.size) {
+             if (list[i] + list[j] == target) {
+                 println("$i ${list[i]} ${j} ${list[j]}")
+             }
+         }
+     }
+}
+fun moveAllZerosToTheEnd(list : ArrayList<Int>){
+    var count = 0
+    var left = 0
+    var right = list.size - 1
+    while (left < right){
+        val temp = list[left]
+        list[left] = list[left+1]
+        list[left+1] = temp
+        left++
+        right--
+        count++
+    }
+    if (count < list.size){
+        list[count] = 0
+    }
+    println(list.joinToString())
 }
