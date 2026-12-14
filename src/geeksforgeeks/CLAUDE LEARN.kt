@@ -25,7 +25,18 @@ fun main() {
     sumOfEvenNumbers(10)*/
   //  println(powerOfNumber(2,2))
     //twoSumOfDigits(arrayListOf( 7, 11, 15,2),9)
-    moveAllZerosToTheEnd(arrayListOf(0, 1, 0, 3, 12))
+    //moveAllZerosToTheEnd(arrayListOf(0, 1, 0, 3, 12))
+    //findDuplicateElements(arrayListOf(1, 2, 3, 2, 4, 3))
+    println(checkTwoStringsAreAnagrams("listen","rilent"))
+    var a = 15
+    var b = 10
+
+    a = a + b
+    b = a - b
+    a = a - b
+
+    println("a = $a")
+    println("b = $b")
 }
 
 fun reverse(input: String) {
@@ -278,4 +289,55 @@ fun moveAllZerosToTheEnd(list : ArrayList<Int>){
         list[count] = 0
     }
     println(list.joinToString())
+}
+
+fun findDuplicateElements(list: ArrayList<Int>){
+    val unique = ArrayList<Int>()
+    val duplicates = ArrayList<Int>()
+    for (num in list){
+        if (num !in unique){
+            unique.add(num)
+        }else{
+            duplicates.add(num)
+        }
+    }
+    print(duplicates.joinToString())
+}
+
+fun checkTwoStringsAreAnagrams(first: String, second: String): Boolean{
+    if (first.length != second.length) return false
+    val firstString = ascendingOrderString(first)
+    val secondString = ascendingOrderString(second)
+    return if (firstString == secondString) true else false
+}
+fun ascendingOrderString(input: String): String {
+    val newString = StringBuilder()
+    val freq = IntArray(26)
+    for (char in input){
+        freq[char - 'a']++
+    }
+    for (i in 0..25) {
+        while (freq[i] > 0) {
+            newString.append((i + 'a'.code).toChar())
+            freq[i]--
+        }
+    }
+    println(newString.toString())
+    return newString.toString()
+}
+
+fun countFrequency(input: String) {
+    val freq = mutableMapOf<Char, Int>()
+
+    for (ch in input) {
+        if (ch in freq) {
+            freq[ch] = freq[ch]!! + 1
+        } else {
+            freq[ch] = 1
+        }
+    }
+
+    for ((ch, count) in freq) {
+        println("$ch : $count")
+    }
 }
